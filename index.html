@@ -356,22 +356,7 @@
         .reset-btn {
             width: 100%;
             background: var(--danger);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .reset-btn:hover {
-            background: #d32f2f;
-            transform: translateY(-2px);
-        }
-        
-        /* Древо навыков */
-        .skill-tree-modal {
+            color:         .skill-tree-modal {
             display: none;
             position: fixed;
             top: 0;
@@ -381,6 +366,7 @@
             background-color: rgba(0, 0, 0, 0.95);
             z-index: 2000;
             overflow: auto;
+            -webkit-overflow-scrolling: touch;
         }
         
         .skill-tree-modal.visible {
@@ -389,6 +375,28 @@
         
         .skill-tree-container {
             position: relative;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: visible;
+        }     height: 100%;
+                   .close-modal-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            color: var(--accent-gold);
+            cursor: pointer;
+            z-index: 2001;
+            background: rgba(0, 0, 0, 0.7);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }           position: relative;
             width: 100%;
             height: 100vh;
             padding: 20px;
@@ -491,17 +499,17 @@
         }
         
         .skill-node:hover .skill-tooltip {
-            visibility: visible;
-            opacity: 1;
-        }
-        
-        .skill-tooltip-title {
-            font-weight: bold;
-            color: var(--accent-gold-hover);
-            margin-bottom: 5px;
-        }
-        
-        .skill-tooltip-desc {
+            visibility: visibl        #unified-tree-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            min-height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }   .skill-tooltip-desc {
             font-size: 12px;
             color: var(--text-primary);
         }
@@ -1101,29 +1109,47 @@
         
         .recommendations h4 {
             margin-bottom: 10px;
-            color: var(--science);
-        }
-        
-        .recommendations ul {
-            list-style: none;
-            padding-left: 0;
-        }
-        
-        .recommendations li {
-            margin-bottom: 8px;
-            padding-left: 20px;
-            position: relative;
-        }
-        
-        .recommendations li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--science);
-            font-weight: bold;
-        }
-        
-        /* Адаптивность */
+            color: var(--sci            .skill-tree-modal {
+                overflow-x: auto;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .skill-tree-container {
+                padding: 5px;
+                min-width: 100%;
+                min-height: 100vh;
+                overflow: visible;
+            }
+            
+            #unified-tree-svg {
+                min-width: 600px;
+                min-height: 800px;
+            }
+            
+            .tree-constellation {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .constellation-title {
+                font-size: 10px;
+                padding: 3px;
+            }
+            
+            .skill-node {
+                width: 28px;
+                height: 28px;
+                font-size: 10px;
+            }
+            
+            .skill-tooltip {
+                width: 180px;
+                font-size: 11px;
+                max-width: 90vw;
+                left: 50% !important;
+                transform: translateX(-50%);
+            }
         @media (max-width: 768px) {
             .container {
                 padding: 10px;
@@ -1324,26 +1350,28 @@
                         <span>Начальное время:</span>
                         <span class="result-value" id="initial-time">-</span>
                     </div>
-                    <div class="result-item">
-                        <span>Текущий рекорд:</span>
-                        <span class="result-value" id="current-record">-</span>
-                    </div>
-                    <div class="result-item">
-                        <span>Улучшение:</span>
-                        <span class="result-value" id="improvement">-</span>
-                    </div>
-                    <div class="result-item">
-                        <span>Следующая цель:</span>
-                        <span class="result-value" id="next-goal">-</span>
-                    </div>
-                </div>
-                
-                
-                <button class="library-btn" id="library-btn">
-                    <i class="fas fa-book"></i> Открыть библиотеку знаний
-                </button>
-                
-                <button class="btn" id="force-diagnostic-btn" style="background: var(--warning); margin-bottom: 10px;">
+                      <!-- Модальное окно древа навыков -->
+    <div id="unified-tree-modal" class="skill-tree-modal">
+        <span class="close-modal-btn">&times;</span>
+        <div class="skill-tree-container">
+            <div style="position: fixed; top: 50px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); padding: 8px 15px; border-radius: 5px; font-size: 12px; z-index: 2000; display: none;" id="mobile-tree-hint">
+                <i class="fas fa-hand-pointer"></i> Прокрутите для просмотра дерева навыков
+            </div>
+            <svg id="unified-tree-svg"></svg>
+            <div id="body-constellation" class="tree-constellation">
+                <h3 class="constellation-title">Телесное Осознание</h3>
+            </div>
+            <div id="muscle-constellation" class="tree-constellation">
+                <h3 class="constellation-title">Мышечное Мастерство</h3>
+            </div>
+            <div id="breath-constellation" class="tree-constellation">
+                <h3 class="constellation-title">Дыхательное Искусство</h3>
+            </div>
+            <div id="focus-constellation" class="tree-constellation">
+                <h3 class="constellation-title">Фокус и Разум</h3>
+            </div>
+        </div>
+    </div>ackground: var(--warning); margin-bottom: 10px;">
                     <i class="fas fa-clipboard-check"></i> Загрузить диагностику
                 </button>
                 
@@ -4614,24 +4642,48 @@
                         <li><strong>Физические изменения:</strong> Адаптация к новым условиям</li>
                     </ul>
 
-                    <h3><i class="fas fa-gift"></i> Подарки курса</h3>
-                    <p>Что вы получили от этого курса:</p>
-                    <ul>
-                        <li><strong>Новые навыки:</strong> Техники контроля эякуляции</li>
-                        <li><strong>Уверенность:</strong> Вера в свои способности</li>
-                        <li><strong>Самопонимание:</strong> Лучшее знание своего тела</li>
-                        <li><strong>Эмоциональную стабильность:</strong> Улучшение психического состояния</li>
-                        <li><strong>Партнерские навыки:</strong> Улучшение отношений</li>
-                        <li><strong>Долгосрочные преимущества:</strong> Пожизненные навыки</li>
-                    </ul>
-
-                    <h3><i class="fas fa-clock"></i> Временные рамки</h3>
-                    <p>Сегодня посвятите 60-90 минут финальной диагностике, подведению итогов и планированию будущего.</p>
-
-                    <h3><i class="fas fa-tasks"></i> Финальное задание</h3>
-                    <p>Проведите полную диагностику своих достижений, создайте план развития на будущее и отпразднуйте свои успехи!</p>
-
-                    <div class="science-ref">
+                    <h3><i class="        // Состояние пользователя
+        let userState = {
+            currentDay: 0,
+            progress: 0,
+            skills: {
+                muscleControl: 0,
+                urgeRecognition: 0,
+                ponrRecognition: 0,
+                breathing: 0,
+                partnerControl: 0,
+                sensitivity: 0,
+                volumeIncrease: 0,
+                arousalStrength: 0
+            },
+            records: {
+                initialTime: null,
+                currentRecord: null,
+                targetTime: 600
+            },
+            diagnostic: {
+                timeControl: null,
+                frequency: null,
+                triggers: [],
+                confidence: null
+            },
+            lkTraining: {
+                totalRepetitions: 0,
+                averageHoldTime: 0,
+                dailyRepetitions: [],
+                holdTimes: []
+            },
+            dailyState: [],
+            dailyReports: [],
+            completedDays: [],
+            username: "Пользователь",
+            rpg: {
+                level: 1,
+                xp: 0,
+                completedTasks: [],
+                unlockedSkills: []
+            }
+        };nce-ref">
                         <i class="fas fa-flask"></i> <strong>Научное обоснование:</strong> 30-дневные программы показывают долгосрочную эффективность у 90% участников. Исследования подтверждают, что участники, завершившие полный курс, демонстрируют устойчивые улучшения в течение 2+ лет.
                     </div>
                 `;
@@ -4664,26 +4716,33 @@
                         "Переходите к технике 4-7-8",
                         "Повторите 5 циклов",
                         "Обратите внимание на изменения в теле",
-                        "Практикуйте в разных положениях"
-                    ],
-                    success: "Умение быстро успокаиваться"
-                },
-                {
-                    title: "Техника Стоп-Старт",
-                    duration: "25-30 минут",
-                    steps: [
-                        "Начните медленную стимуляцию",
-                        "При первых признаках возбуждения остановитесь",
-                        "Дышите глубоко до полного успокоения",
-                        "Возобновите стимуляцию",
-                        "Повторите 3-5 циклов"
-                    ],
-                    success: "Увеличение времени контроля на 30-50%"
-                },
-                {
-                    title: "Тренировка PC-мышцы",
-                    duration: "15 минут",
-                    steps: [
+                        "Практикуйте в разных пол        // Загрузка состояния пользователя
+        function loadUserState() {
+            try {
+                const saved = localStorage.getItem('friskyControlState');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    Object.assign(userState, parsed);
+                    
+                    // Инициализация RPG данных если их нет
+                    if (!userState.rpg) {
+                        userState.rpg = {
+                            level: 1,
+                            xp: 0,
+                            completedTasks: [],
+                            unlockedSkills: []
+                        };
+                    }
+                    
+                    // Инициализация массива отчетов если его нет
+                    if (!userState.dailyReports) {
+                        userState.dailyReports = [];
+                    }
+                }
+            } catch (e) {
+                console.error('Ошибка загрузки:', e);
+            }
+        }
                         "Найдите PC-мышцу (остановка мочеиспускания)",
                         "Сделайте 10 быстрых сокращений",
                         "Удерживайте сокращение 5 секунд",
@@ -4984,14 +5043,30 @@
                             </div>
                             <div class="report-item">
                                 <label>Удовлетворенность (1-10):</label>
-                                <select id="satisfaction-select">
-                                    ${Array.from({length: 10}, (_, i) => 
-                                        `<option ${i+1 === 7 ? 'selected' : ''}>${i+1}</option>`).join('')}
-                                </select>
-                            </div>
-                            <div class="report-item">
-                                <label>Уверенность в контроле (1-5):</label>
-                                <select id="confidence-select">
+                         // Обновление данных
+                        if (userState.currentDay !== 0 && userState.currentDay !== 30) {
+                            userState.records.initialTime = parseInt(document.getElementById('initial-time-input').value) || userState.records.initialTime;
+                            userState.records.currentRecord = parseInt(document.getElementById('current-record-input').value) || userState.records.currentRecord;
+                            
+                            // Сохранение дневного отчета
+                            const commentsTextarea = document.getElementById('comments-textarea');
+                            const dailyReport = {
+                                day: userState.currentDay,
+                                date: new Date().toISOString(),
+                                initialTime: userState.records.initialTime,
+                                currentRecord: userState.records.currentRecord,
+                                comments: commentsTextarea ? commentsTextarea.value : '',
+                                skills: JSON.parse(JSON.stringify(userState.skills))
+                            };
+                            
+                            // Добавляем отчет, если его еще нет для этого дня
+                            const existingReportIndex = userState.dailyReports.findIndex(r => r.day === userState.currentDay);
+                            if (existingReportIndex >= 0) {
+                                userState.dailyReports[existingReportIndex] = dailyReport;
+                            } else {
+                                userState.dailyReports.push(dailyReport);
+                            }
+                        }                 <select id="confidence-select">
                                     ${Array.from({length: 5}, (_, i) => 
                                         `<option ${i+1 === 3 ? 'selected' : ''}>${i+1}</option>`).join('')}
                                 </select>
@@ -5030,20 +5105,19 @@
                     diaryContent.innerHTML = `
                         <div class="error-section" style="text-align: center; padding: 50px; color: var(--danger);">
                             <h2><i class="fas fa-exclamation-triangle"></i> Ошибка загрузки</h2>
-                            <p>Произошла ошибка при загрузке контента дня ${dayNumber}.</p>
-                            <p>Ошибка: ${error.message}</p>
-                            <button class="btn" onclick="loadDayContent(0)">Начать с диагностики</button>
-                        </div>
-                    `;
-                }
-            }
-        }
-
-        // Инициализация обработчиков событий дня
-        function initDayEventHandlers() {
-            // Для всех диагностических разделов
-            var optionItems = document.querySelectorAll('.option-item');
-            for (var i = 0; i < optionItems.length; i++) {
+                            <p>Произошла                         // Сохранение состояния
+                        saveUserState();
+                        updateUI();
+                        
+                        // Переход к следующему дню (кроме финального)
+                        if (userState.currentDay < 30) {
+                            setTimeout(function() {
+                                userState.currentDay++;
+                                saveUserState(); // Сохраняем после изменения дня
+                                loadDayContent(userState.currentDay);
+                                updateUI();
+                            }, 1000);
+                        } = 0; i < optionItems.length; i++) {
                 optionItems[i].addEventListener('click', function() {
                     var parent = this.parentElement.parentElement;
                     
@@ -5077,8 +5151,21 @@
                         
                         // Обновление данных
                         if (userState.currentDay !== 0 && userState.currentDay !== 30) {
-                            userState.records.initialTime = parseInt(document.getElementById('initial-time-input').value) || userState.records.initialTime;
-                            userState.records.currentRecord = parseInt(document.getElementById('current-record-input').value) || userState.records.currentRecord;
+                            userState.reco            // Кнопка древа навыков
+            document.getElementById('view-tree-btn').addEventListener('click', function() {
+                document.getElementById('unified-tree-modal').classList.add('visible');
+                
+                // Показать подсказку на мобильных устройствах
+                if (window.innerWidth <= 768) {
+                    const hint = document.getElementById('mobile-tree-hint');
+                    if (hint) {
+                        hint.style.display = 'block';
+                        setTimeout(() => {
+                            hint.style.display = 'none';
+                        }, 3000);
+                    }
+                }
+            });').value) || userState.records.currentRecord;
                         }
                         
                         // Улучшение навыков
@@ -5086,22 +5173,27 @@
                             // Уменьшенный прирост навыков (1-2%)
                             var skillIncrement = 0.5 + Math.random() * 1.5;
                             
-                            // Улучшение навыков по системе "Пента"
-                            var taskTitle = courseContent.tasks[userState.currentDay][0].title;
-                            
-                            if (taskTitle.includes("Мышечный контроль")) {
-                                userState.skills.muscleControl = Math.min(100, userState.skills.muscleControl + skillIncrement);
-                            } else if (taskTitle.includes("Дыхательная")) {
-                                userState.skills.breathing = Math.min(100, userState.skills.breathing + skillIncrement);
-                            } else if (taskTitle.includes("Стоп-Старт") || taskTitle.includes("Сжатия")) {
-                                userState.skills.ponrRecognition = Math.min(100, userState.skills.ponrRecognition + skillIncrement);
-                                userState.skills.urgeRecognition = Math.min(100, userState.skills.urgeRecognition + skillIncrement);
-                            } else if (taskTitle.includes("Диетическая")) {
-                                userState.skills.sensitivity = Math.min(100, userState.skills.sensitivity + skillIncrement);
-                            }
-                        }
-                        
-                        // Добавление XP за выполнение дня
+                            // Улучшение навыков по системе "Пента"            // Кнопка сброса
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                if (confirm('Вы уверены, что хотите сбросить весь прогресс?')) {
+                    userState = {
+                        currentDay: 0,
+                        progress: 0,
+                        skills: { muscleControl: 0, urgeRecognition: 0, ponrRecognition: 0, breathing: 0, partnerControl: 0, sensitivity: 0, volumeIncrease: 0, arousalStrength: 0 },
+                        records: { initialTime: null, currentRecord: null, targetTime: 600 },
+                        diagnostic: { timeControl: null, frequency: null, triggers: [], confidence: null },
+                        lkTraining: { totalRepetitions: 0, averageHoldTime: 0, dailyRepetitions: [], holdTimes: [] },
+                        dailyState: [],
+                        dailyReports: [],
+                        completedDays: [],
+                        username: "Пользователь",
+                        rpg: { level: 1, xp: 0, completedTasks: [], unlockedSkills: [] }
+                    };
+                    saveUserState();
+                    updateUI();
+                    loadDayContent(userState.currentDay);
+                }
+            });      // Добавление XP за выполнение дня
                         if (userState.currentDay > 0 && userState.currentDay <= 30) {
                             if (!userState.rpg.completedTasks.includes(`day-${userState.currentDay}`)) {
                                 userState.rpg.completedTasks.push(`day-${userState.currentDay}`);
@@ -5522,16 +5614,19 @@
                 
                 <div class="test-section">
                     <h3><i class="fas fa-question-circle"></i> Опросник из 20 вопросов</h3>
-                    <p>Оцените каждое утверждение по шкале от 1 до 5, где 1 - минимальное соответствие, 5 - максимальное.</p>
-                    
-                    <div class="extended-diagnostic" id="extended-diagnostic">
-            `;
-            
-            // Группируем вопросы по категориям
-            const categories = {
-                physical: { name: "Физическое состояние", icon: "fas fa-heartbeat", questions: [] },
-                emotional: { name: "Эмоциональное состояние", icon: "fas fa-brain", questions: [] },
-                energy: { name: "Энергетический уровень", icon: "fas fa-battery-full", questions: [] },
+                    <p>Оцените каждо                        // Сохранение результатов
+                        saveUserState();
+                        updateUI();
+                        
+                        // Переход к следующему дню (кроме финального)
+                        if (userState.currentDay < 30) {
+                            setTimeout(function() {
+                                userState.currentDay++;
+                                saveUserState(); // Сохраняем после изменения дня
+                                loadDayContent(userState.currentDay);
+                                updateUI();
+                            }, 2000);
+                        }", icon: "fas fa-battery-full", questions: [] },
                 control: { name: "Контроль эякуляции", icon: "fas fa-shield-alt", questions: [] }
             };
             
